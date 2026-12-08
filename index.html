@@ -26,25 +26,21 @@ nav button{background:none;border:0;color:#fff;font-size:14px;cursor:pointer} na
 input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#222;color:#fff}
 .btn{background:#fe2c55;color:#fff;border:0;padding:12px;border-radius:20px;width:100%;font-weight:700;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px} .grid div{height:120px;background:#333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.play{position:absolute;top:45%;left:45%;font-size:60px;opacity:.8}
 </style>
 </head>
 <body>
 <header><div class="logo">Clip<span>Toky</span> 🎬</div><button onclick="alert('اهلا بيك في كليب توكي!')">تسجيل دخول</button></header>
-
 <div id="home" class="page active" style="padding:0">
 <div class="feed">
-<div class="card"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" autoplay muted loop playsinline></video><div class="info"><h3>@abdo 🔥</h3><p>أول فيديو في كليب توكي! #كليب_توكي #مصر</p></div><div class="actions"><button onclick="like(this)">❤️</button><span class="c">125</span><button onclick="alert('جميل جدا! 😍')">💬</button><span>34</span><button onclick="alert('تمت المشاركة!')">↗️</button><span>12</span></div></div>
-<div class="card"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" autoplay muted loop playsinline></video><div class="info"><h3>@sara ✨</h3><p>يوم جميل في مصر 🇪🇬</p></div><div class="actions"><button onclick="like(this)">❤️</button><span class="c">890</span><button>💬</button><span>120</span><button>↗️</button><span>45</span></div></div>
-<div class="card"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" autoplay muted loop playsinline></video><div class="info"><h3>@omar 😂</h3><p>اضحك من قلبك 😂</p></div><div class="actions"><button onclick="like(this)">❤️</button><span class="c">2100</span><button>💬</button><span>300</span><button>↗️</button><span>90</span></div></div>
+<div class="card"><video src="https://www.w3schools.com/html/mov_bbb.mp4" controls autoplay muted loop playsinline></video><div class="info"><h3>@abdo 🔥</h3><p>أول فيديو في كليب توكي! #كليب_توكي #مصر - دوس على الفيديو عشان يشتغل</p></div><div class="actions"><button onclick="like(this)">❤️</button><span>125</span><button>💬</button><span>34</span><button>↗️</button><span>12</span></div></div>
+<div class="card"><video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls autoplay muted loop playsinline></video><div class="info"><h3>@sara ✨</h3><p>يوم جميل في مصر 🇪🇬</p></div><div class="actions"><button onclick="like(this)">❤️</button><span>890</span><button>💬</button><span>120</span><button>↗️</button><span>45</span></div></div>
+<div class="card"><video src="https://www.w3schools.com/html/movie.mp4" controls autoplay muted loop playsinline></video><div class="info"><h3>@omar 😂</h3><p>اضحك من قلبك 😂</p></div><div class="actions"><button onclick="like(this)">❤️</button><span>2100</span><button>💬</button><span>300</span><button>↗️</button><span>90</span></div></div>
 </div>
 </div>
-
 <div id="discover" class="page"><h2>🔍 اكتشف</h2><br><input placeholder="ابحث عن فيديو..."><div class="box"># كليب_توكي - 2.5M فيديو</div><div class="box"># مصر - 1.2M فيديو</div><div class="box"># كوميدي - 900K فيديو</div><div class="box"># كورة - 800K فيديو</div></div>
-
 <div id="upload" class="page"><h2>⬆️ ارفع فيديو</h2><br><div class="box">📹 اختار فيديو من جهازك<br><br><input type="file" accept="video/*"><textarea placeholder="اكتب وصف الفيديو..."></textarea><button class="btn" onclick="alert('تم رفع الفيديو! 🎉')">نشر الفيديو</button></div></div>
-
 <div id="profile" class="page"><center><div style="width:90px;height:90px;background:#fe2c55;border-radius:50%;font-size:45px;display:flex;align-items:center;justify-content:center">A</div><h2 style="margin:10px">Abdulrahman Ibrahim</h2><p>@abdo2008ibrhe</p><p style="margin:10px">120 متابع | 80 اتابع | 15 لايك</p><button class="btn">تعديل الملف الشخصي</button></center><br><h3>فيديوهاتي</h3><br><div class="grid"><div>🎬</div><div>🎥</div><div>😂</div><div>⚽</div><div>🎵</div><div>🇪🇬</div></div></div>
-
 <nav>
 <button class="active" onclick="show('home',this)">🏠 الرئيسية</button>
 <button onclick="show('discover',this)">🔍 اكتشف</button>
@@ -53,7 +49,7 @@ input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1p
 </nav>
 <script>
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function like(btn){let s=btn.nextElementSibling;let n=parseInt(s.innerText);s.innerText=n+1;btn.style.background='#fe2c55';alert('عملت لايك ❤️')}
+function like(btn){let s=btn.nextElementSibling;let n=parseInt(s.innerText);s.innerText=n+1;btn.style.background='#fe2c55'}
 </script>
 </body>
 </html>
