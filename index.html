@@ -20,50 +20,36 @@ nav button{background:none;border:0;color:#fff;font-size:14px;cursor:pointer} na
 .actions{position:absolute;left:10px;bottom:95px;display:flex;flex-direction:column;gap:8px;align-items:center;z-index:5}
 .actions button{width:54px;height:54px;border-radius:50%;border:0;font-size:22px;cursor:pointer;background:#222;color:#fff}
 .actions span{font-size:12px}
-.soundBtn{position:absolute;top:70px;left:14px;z-index:5;background:#000a;color:#fff;border:1px solid #fff;padding:8px 12px;border-radius:20px;cursor:pointer}
+.soundBtn{position:absolute;top:70px;left:14px;z-index:5;background:#fe2c55;color:#fff;border:0;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:700}
 .page{display:none;padding:70px 16px 80px;height:100vh;overflow:auto}.page.active{display:block}
 .box{background:#1a1a1a;padding:14px;border-radius:14px;margin-bottom:12px}
 input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#222;color:#fff}
 .btn{background:#fe2c55;color:#fff;border:0;padding:12px;border-radius:20px;width:100%;font-weight:700;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.grid div{height:120px;background:#333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px}
-#comments{position:fixed;bottom:0;right:0;left:0;z-index:30;background:#111;border-radius:20px 20px 0 0;padding:16px;display:none;max-height:60vh;overflow:auto}
-#comments input{width:75%}#comments button{padding:12px;border-radius:10px;border:0;background:#fe2c55;color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.grid div{height:120px;background:#333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}.grid video{width:100%;height:100%;object-fit:cover}
+#comments,#editBox{position:fixed;bottom:0;right:0;left:0;z-index:30;background:#111;border-radius:20px 20px 0 0;padding:16px;display:none;max-height:70vh;overflow:auto}
 .cmt{background:#222;padding:10px;border-radius:10px;margin:8px 0}
+.cover{height:140px;background:linear-gradient(45deg,#fe2c55,#25f4ee);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.avatar{width:90px;height:90px;background:#fe2c55;border-radius:50%;font-size:45px;display:flex;align-items:center;justify-content:center;margin:-45px auto 10px;border:3px solid #000;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
-<header><div class="logo">Clip<span>Toky</span> 🎬</div><button onclick="alert('اهلا بيك يا عبد الرحمن!')">تسجيل دخول</button></header>
+<header><div class="logo">Clip<span>Toky</span> 🎬</div><button onclick="alert('اهلا بيك يا بطل!')">تسجيل دخول</button></header>
 
-<div id="home" class="page active" style="padding:0">
-<div class="feed" id="feed">
-<div class="card">
-<video src="https://www.w3schools.com/html/mov_bbb.mp4" loop playsinline autoplay muted onclick="this.paused?this.play():this.pause()"></video>
-<button class="soundBtn" onclick="toggleSound(this)">🔊 شغل الصوت</button>
-<div class="info"><h3>@abdo 🔥</h3><p>أول فيديو في كليب توكي! #كليب_توكي</p></div>
-<div class="actions"><button onclick="like(this)">❤️</button><span>125</span><button onclick="openC()">💬</button><span id="cCount">3</span><button onclick="shareMe()">↗️</button><span>12</span></div>
-</div>
-<div class="card">
-<video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" loop playsinline autoplay muted onclick="this.paused?this.play():this.pause()"></video>
-<button class="soundBtn" onclick="toggleSound(this)">🔊 شغل الصوت</button>
-<div class="info"><h3>@sara ✨</h3><p>يوم جميل في مصر 🇪🇬</p></div>
-<div class="actions"><button onclick="like(this)">❤️</button><span>890</span><button onclick="openC()">💬</button><span>5</span><button onclick="shareMe()">↗️</button><span>45</span></div>
-</div>
-<div class="card">
-<video src="https://www.w3schools.com/html/movie.mp4" loop playsinline autoplay muted onclick="this.paused?this.play():this.pause()"></video>
-<button class="soundBtn" onclick="toggleSound(this)">🔊 شغل الصوت</button>
-<div class="info"><h3>@omar 😂</h3><p>اضحك من قلبك 😂</p></div>
-<div class="actions"><button onclick="like(this)">❤️</button><span>2100</span><button onclick="openC()">💬</button><span>8</span><button onclick="shareMe()">↗️</button><span>90</span></div>
-</div>
-</div>
+<div id="home" class="page active" style="padding:0"><div class="feed" id="feed"></div></div>
+
+<div id="discover" class="page"><h2>🔍 اكتشف</h2><br><input placeholder="ابحث عن فيديو..."><div class="box"># كليب_توكي - 2.5M فيديو</div><div class="box"># مصر - 1.2M فيديو</div><div class="box"># كوميدي - 900K فيديو</div><div class="box"># كورة - 800K فيديو</div></div>
+
+<div id="upload" class="page"><h2>⬆️ ارفع فيديو بتاعك</h2><br><div class="box">📹 اختار فيديو من موبايلك:<br><br><input type="file" id="myFile" accept="video/*"><textarea id="myDesc" placeholder="اكتب وصف الفيديو..."></textarea><button class="btn" onclick="uploadMy()">نشر الفيديو 🎉</button><p id="upMsg" style="margin-top:10px;color:#0f0"></p></div><div class="box">💡 ملحوظة: الفيديو هيتحفظ في موبايلك، ولو قفلت وفتحت هتلاقيه في البروفايل.</div></div>
+
+<div id="profile" class="page">
+<div class="cover" id="coverDiv">🎬 ClipToky</div>
+<div class="avatar" id="avatarDiv">A</div>
+<center><h2 id="pName">Abdulrahman Ibrahim</h2><p id="pUser">@abdo2008ibrhe</p><p id="pBio" style="margin:10px;color:#ccc">أهلا بيكو في صفحتي 🔥 | مصر 🇪🇬</p><p><span id="pFollowers">120</span> متابع | <span id="pFollowing">80</span> اتابع | <span id="pLikes">15</span> لايك</p><br><button class="btn" onclick="openEdit()">✏️ تعديل الملف الشخصي</button></center><br><h3>🎬 فيديوهاتي (<span id="myCount">0</span>)</h3><br><div class="grid" id="myGrid"></div>
 </div>
 
-<div id="discover" class="page"><h2>🔍 اكتشف</h2><br><input placeholder="ابحث عن فيديو..."><div class="box"># كليب_توكي - 2.5M فيديو</div><div class="box"># مصر - 1.2M فيديو</div><div class="box"># كوميدي - 900K فيديو</div></div>
+<div id="comments"><h3>💬 التعليقات <button style="float:left;background:#333;color:#fff;border:0;padding:8px 12px;border-radius:10px" onclick="document.getElementById('comments').style.display='none'">X</button></h3><div id="cList"></div><br><div style="display:flex;gap:6px"><input id="cInput" placeholder="اكتب تعليق..." style="flex:1"><button onclick="addC()" style="padding:12px;border-radius:10px;border:0;background:#fe2c55;color:#fff;font-weight:700">ارسال</button></div></div>
 
-<div id="upload" class="page"><h2>⬆️ ارفع فيديو بتاعك</h2><br><div class="box">📹 اختار فيديو من موبايلك:<br><br><input type="file" id="myFile" accept="video/*"><textarea id="myDesc" placeholder="اكتب وصف الفيديو..."></textarea><button class="btn" onclick="uploadMy()">نشر الفيديو 🎉</button><p id="upMsg" style="margin-top:10px;color:#0f0"></p></div></div>
-
-<div id="profile" class="page"><center><div style="width:90px;height:90px;background:#fe2c55;border-radius:50%;font-size:45px;display:flex;align-items:center;justify-content:center">A</div><h2 style="margin:10px">Abdulrahman Ibrahim</h2><p>@abdo2008ibrhe</p><p style="margin:10px">120 متابع | 80 اتابع</p><button class="btn">تعديل الملف الشخصي</button></center><br><h3>فيديوهاتي</h3><br><div class="grid"><div>🎬</div><div>🎥</div><div>😂</div><div>⚽</div><div>🎵</div><div>🇪🇬</div></div></div>
-
-<div id="comments"><h3>💬 التعليقات <button style="float:left;background:#333" onclick="document.getElementById('comments').style.display='none'">X</button></h3><div id="cList"><div class="cmt"><b>@sara:</b> جامد جدا 🔥</div><div class="cmt"><b>@omar:</b> عاش يا بطل 👏</div><div class="cmt"><b>@abdo:</b> أول فيديو ليا!</div></div><br><input id="cInput" placeholder="اكتب تعليق..."><button onclick="addC()">ارسال</button></div>
+<div id="editBox"><h3>✏️ تعديل البروفايل <button style="float:left;background:#333;color:#fff;border:0;padding:8px 12px;border-radius:10px" onclick="document.getElementById('editBox').style.display='none'">X</button></h3><br><label>الاسم:</label><input id="eName" placeholder="اسمك"><label>اسم المستخدم:</label><input id="eUser" placeholder="@اسمك"><label>السيرة الذاتية (Bio):</label><textarea id="eBio" placeholder="اكتب حاجة عنك..."></textarea><label>صورة البروفايل:</label><input type="file" id="ePic" accept="image/*"><label>صورة الغلاف (خلفية):</label><input type="file" id="eCover" accept="image/*"><button class="btn" onclick="saveProfile()">حفظ التعديلات ✅</button></div>
 
 <nav>
 <button class="active" onclick="show('home',this)">🏠 الرئيسية</button>
@@ -73,13 +59,80 @@ input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1p
 </nav>
 
 <script>
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+let myVideos = JSON.parse(localStorage.getItem('myVideos')||'[]');
+let profile = JSON.parse(localStorage.getItem('myProfile')||'{}');
+let comments = JSON.parse(localStorage.getItem('myComments')||'[]');
+let soundOn = false;
+
+let baseVideos = [
+{user:'@abdo',name:'Abdulrahman',desc:'أول فيديو في كليب توكي! #كليب_توكي',src:'https://www.w3schools.com/html/mov_bbb.mp4',likes:125},
+{user:'@sara',name:'Sara',desc:'يوم جميل في مصر 🇪🇬',src:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',likes:890},
+{user:'@omar',name:'Omar',desc:'اضحك من قلبك 😂',src:'https://www.w3schools.com/html/movie.mp4',likes:2100}
+];
+
+function renderFeed(){
+let feed=document.getElementById('feed');
+feed.innerHTML='';
+let all=[...myVideos,...baseVideos];
+if(all.length==0){feed.innerHTML='<div style="padding:100px;text-align:center">لسه مفيش فيديوهات<br>ارفع أول فيديو!</div>';return}
+all.forEach((v,i)=>{
+let div=document.createElement('div');div.className='card';
+div.innerHTML='<video src="'+v.src+'" loop playsinline autoplay muted onclick="this.paused?this.play():this.pause()"></video><button class="soundBtn" onclick="toggleSound(this)">🔊 شغل الصوت</button><div class="info"><h3>'+v.user+' 🔥</h3><p>'+v.desc+'</p></div><div class="actions"><button onclick="like(this)">❤️</button><span>'+v.likes+'</span><button onclick="openC()">💬</button><span>'+comments.length+'</span><button onclick="shareMe()">↗️</button><span>12</span></div>';
+feed.appendChild(div);
+});
+renderProfileGrid();
+}
+
+function renderProfileGrid(){
+let g=document.getElementById('myGrid');g.innerHTML='';
+document.getElementById('myCount').innerText=myVideos.length;
+if(myVideos.length==0){g.innerHTML='<div style="grid-column:1/4;background:none;height:auto;text-align:center;color:#aaa">لسه مفيش فيديوهات<br>ارفع أول فيديو من زرار ➕</div>';return}
+myVideos.forEach(v=>{let d=document.createElement('div');d.innerHTML='<video src="'+v.src+'" muted></video>';d.onclick=()=>{show('home',document.querySelector('nav button'));window.scrollTo(0,0)};g.appendChild(d)});
+}
+
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
 function like(btn){let s=btn.nextElementSibling;let n=parseInt(s.innerText);if(btn.style.background=='rgb(254, 44, 85)'){s.innerText=n-1;btn.style.background='#222'}else{s.innerText=n+1;btn.style.background='#fe2c55'}}
-function toggleSound(btn){let v=btn.parentElement.querySelector('video');v.muted=!v.muted;v.play();btn.innerText=v.muted?'🔊 شغل الصوت':'🔇 اقفل الصوت'}
-function openC(){document.getElementById('comments').style.display='block'}
-function addC(){let inp=document.getElementById('cInput');if(!inp.value)return;let d=document.createElement('div');d.className='cmt';d.innerHTML='<b>@abdo:</b> '+inp.value;document.getElementById('cList').appendChild(d);inp.value='';alert('تم نشر تعليقك!')}
-function shareMe(){let link=location.href;if(navigator.share){navigator.share({title:'ClipToky',text:'شوف الفيديو ده في كليب توكي!',url:link})}else{prompt('انسخ اللينك وابعته لصحابك:',link)}}
-function uploadMy(){let f=document.getElementById('myFile').files[0];let desc=document.getElementById('myDesc').value||'فيديو جديد من @abdo';if(!f){alert('اختار فيديو الأول!');return}let url=URL.createObjectURL(f);let feed=document.getElementById('feed');let div=document.createElement('div');div.className='card';div.innerHTML='<video src="'+url+'" loop playsinline autoplay controls></video><button class="soundBtn" onclick="toggleSound(this)">🔊 شغل الصوت</button><div class="info"><h3>@abdo 🔥</h3><p>'+desc+'</p></div><div class="actions"><button onclick="like(this)">❤️</button><span>0</span><button onclick="openC()">💬</button><span>0</span><button onclick="shareMe()">↗️</button><span>0</span></div>';feed.prepend(div);document.getElementById('upMsg').innerText='تم نشر فيديوك! 🎉 روح للرئيسية هتلاقيه أول واحد';show('home',document.querySelector('nav button'));alert('تم نشر فيديوك! 🎉')}
+function toggleSound(btn){let v=btn.parentElement.querySelector('video');v.muted=!v.muted;v.play();btn.innerText=v.muted?'🔊 شغل الصوت':'🔇 اقفل الصوت';document.querySelectorAll('video').forEach(vv=>{if(vv!=v){vv.muted=true}});document.querySelectorAll('.soundBtn').forEach(b=>{if(b!=btn)b.innerText='🔊 شغل الصوت'})}
+function openC(){document.getElementById('comments').style.display='block';renderComments()}
+function renderComments(){let l=document.getElementById('cList');l.innerHTML='';let base=[{u:'@sara',t:'جامد جدا 🔥'},{u:'@omar',t:'عاش يا بطل 👏'}];[...base,...comments].forEach(c=>{let d=document.createElement('div');d.className='cmt';d.innerHTML='<b>'+c.u+':</b> '+c.t;l.appendChild(d)})}
+function addC(){let inp=document.getElementById('cInput');if(!inp.value)return;comments.push({u:profile.user||'@abdo',t:inp.value});localStorage.setItem('myComments',JSON.stringify(comments));inp.value='';renderComments();alert('تم نشر تعليقك!')}
+function shareMe(){if(navigator.share){navigator.share({title:'ClipToky',text:'شوف الفيديو ده في كليب توكي!',url:location.href})}else{prompt('انسخ اللينك وابعته لصحابك:',location.href)}}
+
+function uploadMy(){
+let f=document.getElementById('myFile').files[0];
+let desc=document.getElementById('myDesc').value||'فيديو جديد من @abdo';
+if(!f){alert('اختار فيديو الأول!');return}
+let r=new FileReader();r.onload=function(e){myVideos.unshift({user:profile.user||'@abdo',desc:desc,src:e.target.result,likes:0});localStorage.setItem('myVideos',JSON.stringify(myVideos));document.getElementById('upMsg').innerText='تم نشر فيديوك! 🎉 روح للرئيسية هتلاقيه أول واحد';renderFeed();show('home',document.querySelector('nav button'));alert('تم نشر فيديوك! 🎉')};r.readAsDataURL(f);
+}
+
+function openEdit(){document.getElementById('eName').value=profile.name||'Abdulrahman Ibrahim';document.getElementById('eUser').value=profile.user||'@abdo2008ibrhe';document.getElementById('eBio').value=profile.bio||'أهلا بيكو في صفحتي 🔥 | مصر 🇪🇬';document.getElementById('editBox').style.display='block'}
+function saveProfile(){
+profile.name=document.getElementById('eName').value||'Abdulrahman Ibrahim';
+profile.user=document.getElementById('eUser').value||'@abdo2008ibrhe';
+profile.bio=document.getElementById('eBio').value||'';
+let picFile=document.getElementById('ePic').files[0];
+let coverFile=document.getElementById('eCover').files[0];
+if(picFile){let r=new FileReader();r.onload=e=>{profile.pic=e.target.result;finishSave()};r.readAsDataURL(picFile)}
+else if(coverFile){let r=new FileReader();r.onload=e=>{profile.cover=e.target.result;finishSave()};r.readAsDataURL(coverFile)}
+else finishSave();
+}
+function finishSave(){
+let picFile=document.getElementById('ePic').files[0];
+let coverFile=document.getElementById('eCover').files[0];
+if(picFile && !profile.pic){let r=new FileReader();r.onload=e=>{profile.pic=e.target.result;localStorage.setItem('myProfile',JSON.stringify(profile));applyProfile()};r.readAsDataURL(picFile);return}
+if(coverFile && !profile.cover){let r=new FileReader();r.onload=e=>{profile.cover=e.target.result;localStorage.setItem('myProfile',JSON.stringify(profile));applyProfile()};r.readAsDataURL(coverFile);return}
+localStorage.setItem('myProfile',JSON.stringify(profile));applyProfile();
+}
+function applyProfile(){
+document.getElementById('pName').innerText=profile.name||'Abdulrahman Ibrahim';
+document.getElementById('pUser').innerText=profile.user||'@abdo2008ibrhe';
+document.getElementById('pBio').innerText=profile.bio||'أهلا بيكو في صفحتي 🔥 | مصر 🇪🇬';
+if(profile.pic){document.getElementById('avatarDiv').innerHTML='<img src="'+profile.pic+'">'}
+if(profile.cover){document.getElementById('coverDiv').style.background='url('+profile.cover+') center/cover';document.getElementById('coverDiv').innerText=''}
+document.getElementById('editBox').style.display='none';alert('تم حفظ البروفايل! ✅');
+renderFeed();
+}
+applyProfile();renderFeed();renderComments();
 </script>
 </body>
 </html>
